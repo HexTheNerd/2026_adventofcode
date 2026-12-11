@@ -56,19 +56,45 @@ def part_2() -> int:
     # close the file 
     f.close()
 
+    count = {'r': 0, 'v': 0, 'b': 0, 'g': 0, 'y': 0, 'o': 0}
+
+    # count the total of each command
+    for op in inputstring:
+        if op in count:
+            count.update({op:count[op] + 1})
+
     output = []
 
-    # turn input into list 
-    for char in inputstring:
-        output.append(char)
-
+    # make the output list with the counts 
     # sort to rvbgyo
-    output.sort()
-    
-    print(output)
+    for key in count:
+        for i in range(count[key]):
+            output.append(key)
 
+    # ----- Part 1 Code Start ----- # 
+    currentChar = 'r'
+    totalDistance = 0
+    pattern = "roygbv"
 
-    return 
+     # This is where you parse input
+    for char in output:
+        # longest step
+        if (currentChar == char):
+            totalDistance += 6
+        else:
+            # if after just add distance to end
+            if (pattern.find(currentChar) < pattern.find(char)):
+                totalDistance += (pattern.find(char)- pattern.find(currentChar)) 
+                currentChar = char
+            # if before currentChar add distance to end and distance to char
+            elif (pattern.find(currentChar) > pattern.find(char)):
+                totalDistance += pattern.find(char)  + (6 - pattern.find(currentChar))
+                currentChar = char
+
+    # return the answer
+    return totalDistance
+
+    # ----- Part 1 Code End ----- # 
 
 # Main for the file
 if __name__ == '__main__':
